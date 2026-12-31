@@ -109,5 +109,7 @@
       "url": "https://static.wikidocs.net/images/page/528401/bird-help-wait.png"
     }
   },
-  "book_id": 22856
+  "book_id": 22856,
+  "desired_book_title": "처음 쓰는 버드 AI: 개인 AI 에이전트 사용과 기술 이해",
+  "book_title_update_status": "pending_authenticated_book_settings"
 }

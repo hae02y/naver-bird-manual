@@ -36,3 +36,5 @@
 | `assets/bird-help-accuracy.png` | [공식 고객센터](https://help.naver.com/service/30057/contents/25839?lang=ko&osType=COMMONOS) | [공개 원본](https://naver-help-phinf.pstatic.net/MjAyNjEyMTRfMTEx/MDAxNzk3MjI0MDcxOTkw.itMXf_fWaykWXZ1fHtU2THUrq4h_p72McmRYkYXGakcg.GBoIChQlLFxvD2mNHGwhADx2soOHDvKDRCzPMKSzdKYg.PNG/04_%EB%B2%84%EB%93%9C_%EB%8B%B5%EB%B3%80%EC%9D%98_%EC%A0%95%ED%99%95%EC%84%B1_1.png?type=w1000) | 답변 길게 누른 뒤 신고 메뉴 |
 
 `assets/bird-comparison-icon.png`은 위 공식 512×512 앱 아이콘의 동일 비율 160×160 PNG 축소본이며 네 권의 비교표에서 사용합니다.
+
+**2026-12-31 제목 통일 개정.** 북커버의 제목을 「처음 쓰는 버드 AI: 개인 AI 에이전트 사용과 기술 이해」로 바꿨습니다. 기존의 공식 캐릭터·앱 아이콘·로고 원본을 그대로 배치했으며, 1000×1300 표지의 제목과 배치만 새로 구성했습니다.

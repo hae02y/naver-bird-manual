@@ -1,4 +1,4 @@
-# 처음 만나는 네이버 버드: 개인 AI 에이전트 사용과 기술 이해
+# 처음 쓰는 버드 AI: 개인 AI 에이전트 사용과 기술 이해
 
 ![네이버 버드 공식 앱 캐릭터를 사용한 책 표지](assets/bird-book-cover.png)
 
@@ -22,7 +22,7 @@
 
 - [들어가며](pages/00.md) · [목차](TOC.md) · [공식 출처 대장](docs/SOURCE_LEDGER.md) · [이미지 대장](docs/IMAGE_LEDGER.md)
 - [시리즈 길잡이](SERIES.md) · [위키독스에서 이 책 읽기](https://wikidocs.net/book/22856)
-- [처음 쓰는 피클 AI](https://wikidocs.net/book/21970) · [처음 만나는 Muse](https://wikidocs.net/book/22782) · [처음 만나는 Claude Duet](https://wikidocs.net/book/22855)
+- [처음 쓰는 피클 AI](https://wikidocs.net/book/21970) · [처음 쓰는 뮤즈 AI](https://wikidocs.net/book/22782) · [처음 쓰는 클로드듀엣 AI](https://wikidocs.net/book/22855)
 
 ## 독자 오픈채팅방
 

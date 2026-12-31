@@ -104,7 +104,7 @@ def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {'pages':{},'asset_uploads':{}}
     if 'book_id' not in state:
         summary = (f'{description}\n\n![책 표지](https://raw.githubusercontent.com/hae02y/{repo}/main/assets/{cover})\n\n'
-                   '**함께 읽기** [처음 쓰는 피클 AI](https://wikidocs.net/book/21970) · [처음 만나는 Muse](https://wikidocs.net/book/22782) · '
+                   '**함께 읽기** [처음 쓰는 피클 AI](https://wikidocs.net/book/21970) · [처음 쓰는 뮤즈 AI](https://wikidocs.net/book/22782) · '
                    f'[개인 AI 에이전트 시리즈 전체]({repo_url}/blob/main/SERIES.md)\n\n'
                    f'[원고와 출처]({repo_url}) · [독자 오픈채팅방](https://open.kakao.com/o/glN01iXi)')
         result = call(args.cli, 'books', 'create', '--subject', title(ROOT/'README.md'), '--summary', summary, '--open-yn','Y','--book-type','B')
@@ -178,6 +178,12 @@ def main():
     for path,page in zip(PAGES,live_pages):
         if page['open_yn']!='Y' or page['subject']!=title(path) or page['content'].strip()!=render(path,state,repo_url).strip():
             raise RuntimeError(f'Published page differs: {path.name}')
+    state['desired_book_title'] = title(ROOT/'README.md')
+    state['observed_book_title'] = live.get('subject')
+    state['book_title_update_status'] = 'verified' if state['observed_book_title'] == state['desired_book_title'] else 'pending_authenticated_book_settings'
+    save(state)
+    if state['book_title_update_status'] != 'verified':
+        print('Book title metadata requires the authenticated book settings editor.', flush=True)
     print(f'Verified https://wikidocs.net/book/{state["book_id"]} ({len(PAGES)} pages)',flush=True)
 
 if __name__ == '__main__':
