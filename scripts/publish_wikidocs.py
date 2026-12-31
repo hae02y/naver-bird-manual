@@ -19,13 +19,20 @@ REPOS = {'claude-duet-manual': ('duet-book-cover.png', 'Claude Duet의 능동형
 LINK = re.compile(r'(!?)\[([^\]\n]*)\]\(([^)\n]+)\)')
 
 def call(cli, *args):
+    # Keep serial writes at a modest pace and respect the service's advertised retry delay.
     for attempt in range(5):
+        time.sleep(3.5)
         r = subprocess.run([cli, '--json', *map(str, args)], text=True, capture_output=True, timeout=120)
         if r.returncode == 0:
             return json.loads(r.stdout)
         message = r.stderr + r.stdout
-        if attempt < 4 and re.search(r'429|rate limit|too many requests|요청.{0,8}초과', message, re.I):
-            time.sleep(5 * 2 ** attempt)
+        transient = re.search(r'fetch failed|connection reset|ETIMEDOUT|temporarily unavailable|MCP 서버에 연결할 수 없습니다', message, re.I)
+        if attempt < 4 and (re.search(r'429|rate limit|too many requests|요청.{0,8}초과', message, re.I) or (args[1] != 'create' and transient)):
+            retry = re.search(r'"retry_after"\s*:\s*(\d+)', message)
+            minimum_delay = int(retry.group(1)) if retry else 30
+            delay = max(minimum_delay, 30) * 2 ** attempt
+            print(f'WikiDocs temporary limit; retry in {delay}s: {args[:2]}', flush=True)
+            time.sleep(delay)
             continue
         raise RuntimeError(f'WikiDocs {args[:2]} failed: {message.strip()}')
 
@@ -83,6 +90,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cli', default=os.environ.get('WIKIDOCS_CLI') or shutil.which('wikidocs'))
     parser.add_argument('--reserve-book', action='store_true', help='Create the book record and persist its ID before inserting reciprocal links')
+    parser.add_argument('--raw-images', action='store_true', help='Use the already published GitHub asset URLs, reducing WikiDocs upload requests')
     args = parser.parse_args()
     if not args.cli:
         raise RuntimeError('WikiDocs CLI missing')
@@ -109,13 +117,22 @@ def main():
     for path in PAGES:
         if '{{DUET_BOOK_URL}}' in path.read_text() or '{{BIRD_BOOK_URL}}' in path.read_text():
             raise RuntimeError(f'Unresolved book link: {path.name}')
+    existing = call(args.cli, 'books', 'get', state['book_id'])
     for path in PAGES:
         if path.name not in state['pages']:
-            result = call(args.cli, 'pages', 'create','--book-id',state['book_id'],'--subject',title(path),'--content',title(path),'--open-yn','N')
-            state['pages'][path.name] = {'id':identity(result,'id','page_id'),'images':{}}
+            matches = [page for page in existing['pages'] if page['subject'] == title(path)]
+            if len(matches) > 1:
+                raise RuntimeError(f'Duplicate WikiDocs page title: {title(path)}')
+            if matches:
+                page_id = matches[0]['id']
+            else:
+                result = call(args.cli, 'pages', 'create','--book-id',state['book_id'],'--subject',title(path),'--content',title(path),'--open-yn','N')
+                page_id = identity(result,'id','page_id')
+            state['pages'][path.name] = {'id':page_id,'images':{}}
             save(state)
             print(f'Reserved {path.name}: {state["pages"][path.name]["id"]}',flush=True)
     uploads = state.setdefault('asset_uploads',{})
+    raw_ref = subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip() if args.raw_images else None
     for path in PAGES:
         current = state['pages'][path.name]
         images = {}
@@ -127,6 +144,10 @@ def main():
             asset_key = str(source.relative_to(ROOT))
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             known = uploads.get(asset_key)
+            if (not known or known['sha256'] != digest) and args.raw_images:
+                known = {'sha256':digest,'url':f'https://raw.githubusercontent.com/hae02y/{repo}/{raw_ref}/{quote(asset_key, safe="/")}'}
+                uploads[asset_key] = known
+                save(state)
             if not known or known['sha256'] != digest:
                 # For a revised image reuse its original file name only for a new page; a hash-prefixed filename avoids cached old content.
                 with tempfile.TemporaryDirectory() as temporary:

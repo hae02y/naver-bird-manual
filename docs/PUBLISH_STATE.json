@@ -1,5 +1,113 @@
 {
-  "pages": {},
-  "asset_uploads": {},
+  "pages": {
+    "00.md": {
+      "id": 528399,
+      "images": {
+        "../assets/bird-book-cover.png": "https://static.wikidocs.net/images/page/528399/bird-book-cover.png"
+      },
+      "sha256": "7d6efe097918f5bac2a3125bbca942f635e9a15adc3b7cd9307fac445742603e"
+    },
+    "01.md": {
+      "id": 528400,
+      "images": {
+        "../assets/bird-launch.png": "https://static.wikidocs.net/images/page/528400/bird-launch.png"
+      },
+      "sha256": "960179e0ab78c5e4778c9156e620de639daa2158905414e7d0dc3567b323ab5d"
+    },
+    "02.md": {
+      "id": 528401,
+      "images": {
+        "../assets/bird-start.png": "https://static.wikidocs.net/images/page/528401/bird-start.png",
+        "../assets/bird-help-wait.png": "https://static.wikidocs.net/images/page/528401/bird-help-wait.png"
+      },
+      "sha256": "4c6d246584844e78573ed9becb3275161390d4ff5a981d6f63c99faa96cd6736"
+    },
+    "03.md": {
+      "id": 528402,
+      "images": {}
+    },
+    "04.md": {
+      "id": 528403,
+      "images": {}
+    },
+    "05.md": {
+      "id": 528404,
+      "images": {}
+    },
+    "06.md": {
+      "id": 528405,
+      "images": {}
+    },
+    "07.md": {
+      "id": 528406,
+      "images": {}
+    },
+    "08.md": {
+      "id": 528407,
+      "images": {}
+    },
+    "09.md": {
+      "id": 528408,
+      "images": {}
+    },
+    "10.md": {
+      "id": 528409,
+      "images": {}
+    },
+    "11.md": {
+      "id": 528410,
+      "images": {}
+    },
+    "12.md": {
+      "id": 528411,
+      "images": {}
+    },
+    "13.md": {
+      "id": 528412,
+      "images": {}
+    },
+    "14.md": {
+      "id": 528413,
+      "images": {}
+    },
+    "15.md": {
+      "id": 528414,
+      "images": {}
+    },
+    "16.md": {
+      "id": 528415,
+      "images": {}
+    },
+    "17.md": {
+      "id": 528416,
+      "images": {}
+    },
+    "18.md": {
+      "id": 528417,
+      "images": {}
+    },
+    "19.md": {
+      "id": 528418,
+      "images": {}
+    }
+  },
+  "asset_uploads": {
+    "assets/bird-book-cover.png": {
+      "sha256": "66eaaf3aa554c3f8704dc9a494830e4bd1040238c4b582aff3e3f16aa3ba0548",
+      "url": "https://static.wikidocs.net/images/page/528399/bird-book-cover.png"
+    },
+    "assets/bird-launch.png": {
+      "sha256": "f8d57b40d6c82a32976f5fcffd5afd4abc6ef3db1f2cf1c8d5f84082487c0ca4",
+      "url": "https://static.wikidocs.net/images/page/528400/bird-launch.png"
+    },
+    "assets/bird-start.png": {
+      "sha256": "0a54564e02fc5e7f10a7348ea168ea4f1e70f3b546ace043aaae6761ca4f9ab6",
+      "url": "https://static.wikidocs.net/images/page/528401/bird-start.png"
+    },
+    "assets/bird-help-wait.png": {
+      "sha256": "80a42e5238909dde7e742d93d4036a7d9638d7e516d5ba4ee3cc8eba7b1b3706",
+      "url": "https://static.wikidocs.net/images/page/528401/bird-help-wait.png"
+    }
+  },
   "book_id": 22856
 }
