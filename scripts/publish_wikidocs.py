@@ -26,6 +26,8 @@ def call(cli, *args):
         if r.returncode == 0:
             return json.loads(r.stdout)
         message = r.stderr + r.stdout
+        if os.environ.get('WIKIDOCS_DEFER_RATE_LIMIT') == '1' and re.search(r'429|rate limit|too many requests', message, re.I):
+            raise RuntimeError(f'WikiDocs {args[:2]} rate limited; defer until next scheduled attempt: {message.strip()}')
         transient = re.search(r'fetch failed|connection reset|ETIMEDOUT|temporarily unavailable|MCP 서버에 연결할 수 없습니다', message, re.I)
         if attempt < 4 and (re.search(r'429|rate limit|too many requests|요청.{0,8}초과', message, re.I) or (args[1] != 'create' and transient)):
             retry = re.search(r'"retry_after"\s*:\s*(\d+)', message)
