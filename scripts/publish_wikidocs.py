@@ -21,7 +21,7 @@ LINK = re.compile(r'(!?)\[([^\]\n]*)\]\(([^)\n]+)\)')
 def call(cli, *args):
     # Keep serial writes at a modest pace and respect the service's advertised retry delay.
     for attempt in range(5):
-        time.sleep(3.5)
+        time.sleep(float(os.environ.get('WIKIDOCS_REQUEST_PAUSE', '3.5')))
         r = subprocess.run([cli, '--json', *map(str, args)], text=True, capture_output=True, timeout=120)
         if r.returncode == 0:
             return json.loads(r.stdout)
